@@ -178,29 +178,25 @@ void Scene::pumpkin(int cx,int cy,float p) {
         }
     }
     float blink=std::max(0.f,1-std::abs(float(tick_)-76)/5);
-    const uint16_t cocoa=rgb(69,29,53),pink=rgb(255,113,113);
+    const uint16_t cocoa=rgb(91,40,44),pink=rgb(255,127,137);
     // Wide eyes with two catchlights and a brief blink.
     for (int side:{-1,1}) {
-        int x=cx+side*20,y=cy-5;
-        int h=int(10-9*blink);
-        oval(x,y,9,h,cocoa);
+        int x=cx+side*18,y=cy-3;
+        int h=int(8-7*blink);
+        oval(x,y,7,h,cocoa);
         if (h>4) {
             oval(x-2,y-h/3,3,3,0xffff);
             oval(x+3,y+h/3,1,1,0xffff);
         }
         oval(x+side*8,cy+7,7,3,pink);
         for (int j:{-2,2}) line(x+side*8+j,cy+6,x+side*8+j-1,cy+8,rgb(255,189,147));
-        for (int j=-4;j<=4;j++) dot(x+j,y-14+j*j/6,cocoa);
     }
-    int smile=3+int(2*std::sin(p*3));
-    for (int x=-13;x<=13;x++) {
-        int top=cy+8-x*x/42;
-        int bottom=cy+15+smile-(10+smile)*x*x/169;
-        box(cx+x,top,1,bottom-top+1,cocoa);
-        if (bottom>cy+14+x*x/19)
-            box(cx+x,cy+14+x*x/19,1,bottom-cy-14-x*x/19,pink);
+    // A soft closed smile, rounded at both corners.
+    float depth=4.5f+.8f*std::sin(p*2);
+    for (int x=-8;x<=8;x++) {
+        int y=cy+6+int(depth*(1-x*x/64.f)+.5f);
+        oval(cx+x,y,1,1,cocoa);
     }
-    box(cx-5,cy+8,4,3,0xffff); box(cx+1,cy+8,4,3,0xffff);
     // A leaf and a little star on the stem.
     oval(cx-13,cy-37,10,4,rgb(74,169,88));
     line(cx-22,cy-38,cx-5,cy-36,rgb(180,227,99));
